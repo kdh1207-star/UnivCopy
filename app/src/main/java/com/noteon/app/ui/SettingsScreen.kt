@@ -99,7 +99,7 @@ fun SettingsScreen() {
                 )
                 OutlinedTextField(model, { model = it }, Modifier.fillMaxWidth(), label = { Text("모델") }, singleLine = true)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { Store.setApiKey(key); Store.setModel(model); model = Store.model; toast(ctx, "저장했습니다") }) { Text("저장") }
+                    Button(onClick = { Store.saveApiKey(key); Store.saveModel(model); model = Store.model; toast(ctx, "저장했습니다") }) { Text("저장") }
                     OutlinedButton(onClick = { model = ClaudeClient.DEFAULT_MODEL }) { Text("기본 모델로") }
                 }
                 TextButton(onClick = { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://console.anthropic.com/settings/keys"))) } }) {

@@ -50,12 +50,12 @@ object Store {
         library = runCatching { json.decodeFromString<Library>(f.readText()) }.getOrElse { Library() }
     }
 
-    fun setApiKey(key: String) {
+    fun saveApiKey(key: String) {
         apiKey = key.trim()
         prefs.edit().putString("apiKey", apiKey).apply()
     }
 
-    fun setModel(m: String) {
+    fun saveModel(m: String) {
         model = m.trim().ifEmpty { com.noteon.app.ai.ClaudeClient.DEFAULT_MODEL }
         prefs.edit().putString("model", model).apply()
     }

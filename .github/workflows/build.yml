@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,3 +25,15 @@ jobs:
         with:
           name: noteon-apk
           path: app/build/outputs/apk/release/*.apk
+      # 최신 APK를 'latest' 릴리스에 올린다(매 빌드마다 교체). 휴대폰에서 바로 받기 쉽게.
+      - name: Publish APK to the latest release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/release/*.apk noteon.apk
+          gh release delete latest --cleanup-tag -y || true
+          gh release create latest noteon.apk --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "노트온 최신 빌드 #${{ github.run_number }}" \
+            --notes "브랜치 ${{ github.ref_name }} · 커밋 ${GITHUB_SHA::7}"
